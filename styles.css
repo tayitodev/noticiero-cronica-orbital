@@ -1,0 +1,304 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+    background-color: #07090f;
+    background-image:
+        radial-gradient(circle at 15% 0%, rgba(0, 229, 255, 0.07), transparent 40%),
+        radial-gradient(circle at 85% 10%, rgba(255, 42, 133, 0.06), transparent 40%);
+    color: #e2e8f0;
+    margin: 0;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Encabezado editorial */
+#encabezado {
+    background-color: #0c101b;
+    padding: 28px 20px 26px;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.28);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.contenedor-header {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.marca-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 1.2px;
+    color: #94a3b8;
+    margin-bottom: 10px;
+}
+
+.indicador-vivo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #38f2ff;
+}
+
+.punto-vivo {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #38f2ff;
+    box-shadow: 0 0 8px #38f2ff;
+}
+
+#encabezado h1 {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #f8fafc;
+}
+
+#encabezado h1 span {
+    color: #00e5ff;
+}
+
+.subtitulo {
+    margin: 6px 0 0 0;
+    color: #94a3b8;
+    font-size: 0.98rem;
+}
+
+/* Cuerpo principal */
+#contenido-principal {
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 30px 20px 50px;
+    flex: 1;
+}
+
+/* Barra de controles */
+.barra-controles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.grupo-busqueda {
+    display: flex;
+    flex: 1;
+    min-width: 260px;
+    gap: 10px;
+}
+
+#input-busqueda {
+    flex: 1;
+    padding: 11px 15px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem;
+    color: #f8fafc;
+    background-color: #0e131f;
+    border: 1px solid #26324d;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#input-busqueda::placeholder {
+    color: #64748b;
+}
+
+#input-busqueda:focus {
+    border-color: #00e5ff;
+    box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.15);
+}
+
+/* Botones con esquinas biseladas (Cyberpunk sobrio) */
+.btn {
+    padding: 11px 22px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-buscar {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    box-shadow: inset 0 0 0 1px #475569;
+}
+
+.btn-buscar:hover {
+    background-color: #293548;
+    color: #ffffff;
+}
+
+.btn-refrescar {
+    background-color: #00e5ff;
+    color: #07090f;
+}
+
+.btn-refrescar:hover {
+    background-color: #5cf0ff;
+}
+
+.btn-refrescar:disabled {
+    background-color: #1e3a4c;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+/* Mensajes de estado */
+.estado-oculto {
+    display: none;
+}
+
+.estado-cargando,
+.estado-vacio,
+.estado-error {
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+    border-left: 3px solid;
+    background-color: #0e131f;
+}
+
+.estado-cargando {
+    border-color: #00e5ff;
+    color: #7ef9ff;
+}
+
+.estado-vacio {
+    border-color: #f59e0b;
+    color: #fcd34d;
+}
+
+.estado-error {
+    border-color: #ff2a85;
+    color: #ff7eb3;
+}
+
+/* Cuadrícula de noticias */
+.grid-noticias {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+    gap: 24px;
+}
+
+/* Tarjeta editorial */
+.tarjeta-noticia {
+    background-color: #0e131f;
+    border: 1px solid #1e293b;
+    border-top: 2px solid rgba(0, 229, 255, 0.35);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-noticia:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 229, 255, 0.55);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+.noticia-imagen {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background-color: #161d2f;
+    border-bottom: 1px solid #1e293b;
+}
+
+.noticia-cuerpo {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.noticia-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    color: #94a3b8;
+    margin-bottom: 12px;
+}
+
+.noticia-fuente {
+    color: #ff5ca8;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.noticia-titulo {
+    margin: 0 0 10px 0;
+    font-size: 1.12rem;
+    line-height: 1.38;
+    font-weight: 700;
+}
+
+.noticia-titulo a {
+    color: #f8fafc;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.noticia-titulo a:hover {
+    color: #00e5ff;
+}
+
+.noticia-resumen {
+    font-size: 0.92rem;
+    color: #cbd5e1;
+    margin: 0 0 18px 0;
+    flex: 1;
+}
+
+.noticia-enlace {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #00e5ff;
+    text-decoration: none;
+}
+
+.noticia-enlace:hover {
+    color: #ff5ca8;
+}
+
+/* Pie de página */
+#pie-pagina {
+    background-color: #0c101b;
+    border-top: 1px solid #1e293b;
+    color: #64748b;
+    text-align: center;
+    padding: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+}
